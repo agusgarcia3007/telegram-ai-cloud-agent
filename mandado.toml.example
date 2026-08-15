@@ -1,0 +1,51 @@
+[bot]
+# Única barrera de acceso al sistema. Leé el README.
+allowed_user_ids = [123456789]
+
+# live    → un mensaje editable con el progreso del agente
+# minimal → silencio hasta el resultado final
+stream_mode = "live"
+
+max_concurrent_tasks = 2
+
+# Segundos de ventana para juntar mensajes reenviados en un solo pedido.
+batch_window_sec = 3
+
+# Rate limit por usuario: cuántas tareas puede disparar por hora.
+rate_limit_per_hour = 10
+
+# Límite duro por tarea, en segundos.
+task_timeout_sec = 1800
+
+# Debajo de esto el bot pregunta antes de ejecutar.
+triage_min_confidence = 0.7
+
+# Directorio donde se crean los worktrees.
+worktrees_dir = "./worktrees"
+
+[transcription]
+provider = "deepgram"   # deepgram | whisper | none
+# Opcionales:
+# deepgram_model = "nova-3"
+# whisper_model = "whisper-1"
+# language = "es"
+
+[codex]
+# Binario del CLI.
+bin = "codex"
+# Modelo opcional (si se omite, el default de tu config de codex).
+# model = "gpt-5-codex"
+# El sandbox de ejecución nunca es danger-full-access. Ver DECISIONS.md.
+
+[[projects]]
+slug = "learnbase"
+path = "/home/agus/dev/learnbase"
+base = "main"
+description = "Plataforma de cursos online. Bun, Elysia, Postgres."
+chat_ids = [-1001234567890]   # opcional: routing directo por chat
+
+[[projects]]
+slug = "otro"
+path = "/home/agus/dev/otro"
+base = "develop"
+description = "Landing y panel de admin. Next.js."

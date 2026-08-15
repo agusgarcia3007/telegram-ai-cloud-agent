@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "project": { "type": "string" },
+    "intent": { "enum": ["bug", "feature", "question", "unclear"] },
+    "spec": { "type": "string" },
+    "acceptance": { "type": "array", "items": { "type": "string" } },
+    "confidence": { "type": "number" }
+  },
+  "required": ["project", "intent", "spec", "acceptance", "confidence"],
+  "additionalProperties": false
+}

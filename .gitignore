@@ -1,0 +1,10 @@
+node_modules/
+.env
+mandado.toml
+mandado.db
+mandado.db-shm
+mandado.db-wal
+data/
+worktrees/
+*.log
+.DS_Store
